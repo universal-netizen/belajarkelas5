@@ -3,28 +3,38 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ruang Belajar Kelas 5</title>
+  <meta name="theme-color" content="#145b57" />
+  <title>Misi Belajar Kelas 5</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="hero">
-    <div><p class="eyebrow">RUANG BELAJAR KELAS 5 • SEMESTER GANJIL 2026/2027</p><h1>Ruang Belajar Kelas 5</h1><p>Latihan sesuai kisi-kisi, langsung dikoreksi.</p></div>
-    <div class="score-chip"><span>Nilai terakhir</span><strong id="lastScore">—</strong></div>
+    <div class="hero-copy">
+      <p class="eyebrow">🌟 PETUALANGAN ILMU • KELAS 5</p>
+      <h1>Misi Belajar<br><span>Kelas 5</span></h1>
+      <p>Yuk, jelajahi pelajaran dan kumpulkan nilai terbaikmu!</p>
+      <div class="hero-note">📚 Belajar • Berlatih • Jadi Hebat</div>
+    </div>
+    <div class="score-chip"><span>🏆 Nilai terakhirmu</span><strong id="lastScore">—</strong></div>
+    <span class="hero-deco deco-one">✦</span><span class="hero-deco deco-two">✧</span>
   </header>
   <main>
     <section id="home" class="screen active">
-      <div class="intro"><div><h2>Pilih mata pelajaran</h2><p>Setiap latihan berisi 10 pilihan ganda dan 5 esai. Setelah dikirim, lihat nilai, pembahasan, dan kunci jawabannya.</p></div><label>Nama siswa<input id="studentName" placeholder="Tulis nama kamu" autocomplete="name"></label></div>
+      <div class="intro">
+        <div><p class="section-kicker">SIAP UNTUK TANTANGAN BARU?</p><h2>Pilih petualanganmu!</h2><p>Pilih pelajaran yang ingin kamu latih. Ada 10 soal pilihan ganda dan 5 soal uraian di setiap pelajaran.</p></div>
+        <label>Nama kamu<input id="studentName" placeholder="Tulis nama lengkapmu" autocomplete="name"></label>
+      </div>
       <div id="subjectGrid" class="subject-grid"></div>
     </section>
     <section id="quiz" class="screen">
-      <button class="back" id="backBtn">← Kembali ke mata pelajaran</button>
-      <div class="quiz-head"><div><p class="eyebrow" id="quizMeta"></p><h2 id="quizTitle"></h2><p id="quizDesc"></p></div><div class="progress"><span id="answeredCount">0/15 terisi</span><div><i id="progressBar"></i></div></div></div>
+      <button class="back" id="backBtn">← Pilih pelajaran lain</button>
+      <div class="quiz-head"><div><p class="eyebrow" id="quizMeta"></p><h2 id="quizTitle"></h2><p id="quizDesc"></p></div><div class="progress"><span id="answeredCount">0 dari 15 soal terjawab</span><div><i id="progressBar"></i></div></div></div>
       <form id="quizForm"></form>
-      <button id="submitBtn" class="primary">Kirim & Koreksi Jawaban</button>
+      <button id="submitBtn" class="primary">Periksa Jawabanku ✨</button>
       <section id="result" hidden></section>
     </section>
   </main>
-  <footer>Belajarlah jujur: gunakan kunci jawaban untuk memahami materi setelah mencoba sendiri.</footer>
+  <footer>💛 Kerjakan dengan jujur, berani mencoba, dan terus semangat belajar!</footer>
   <script src="app.js"></script>
 </body>
 </html>
