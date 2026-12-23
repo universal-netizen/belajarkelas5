@@ -269,3 +269,34 @@ body{background:radial-gradient(circle at 8% 18%,#fff 0,transparent 25%),radial-
     background:linear-gradient(145deg,#dff8ff,#8bd7f5);
   }
 }
+
+
+/* Desktop logo badge: square blue frame, original crest kept circular */
+@media(min-width:701px){
+  .school-seal-wrap{
+    width:clamp(190px,23vw,285px);
+    height:clamp(190px,23vw,285px);
+    aspect-ratio:1;
+    flex:0 0 auto;
+    box-sizing:border-box;
+    display:grid;
+    place-items:center;
+    padding:10px;
+    border-radius:30px;
+    overflow:hidden;
+    background:linear-gradient(145deg,#168fca 0%,#0875b4 55%,#07558f 100%);
+    border:2px solid #79d5f4;
+    box-shadow:0 9px 0 #064d7b,0 15px 24px #063f6744;
+  }
+  .school-seal{
+    width:100%;
+    height:100%;
+    display:block;
+    padding:0;
+    object-fit:cover;
+    object-position:center 47%;
+    border-radius:50%;
+    background:transparent;
+    transform:translateY(-3px);
+  }
+}
