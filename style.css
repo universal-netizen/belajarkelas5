@@ -84,3 +84,15 @@ body{background:radial-gradient(circle at 8% 18%,#fff 0,transparent 25%),radial-
 
 /* Center the welcome sentence beneath the mascot */
 .hero-copy>p{text-align:center;width:100%;}
+
+/* Desktop-only brand title; keep the mobile header unchanged */
+.desktop-brand{display:none}
+@media(min-width:701px){
+  .desktop-brand{display:block;margin:0 0 15px;text-align:center}
+  .desktop-brand .eyebrow{font-size:.82rem;letter-spacing:.16em;margin:0 0 9px;color:#D9FFF5}
+  .desktop-brand h1{font-size:clamp(2rem,3.3vw,3.15rem);line-height:1.02;letter-spacing:.015em;margin:0;font-weight:950;color:#fff}
+  .desktop-brand h1 span{color:#FFE07A}
+  .brand-rule{width:115px;height:5px;margin:11px auto 0;border-radius:10px;background:linear-gradient(90deg,#fff,#FFE07A,#fff);box-shadow:0 3px 0 #07566D55}
+  .hero-copy>p{text-align:center}
+  .hero-note{display:table;margin:14px auto 0}
+}
