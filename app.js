@@ -155,7 +155,51 @@ bankFromTopics("Bahasa Jawa","Wulangan 5–8: teks deskripsi, basa rinengga, tem
 ],[["Apa sing diarani teks deskripsi?",["nggambarake","objek","rinci"],"Teks deskripsi yaiku teks kang nggambarake objek kanthi rinci."],["Sebutna telung tuladha basa rinengga.",["paribasan","wangsalan","pepindhan"],"Tuladhane paribasan, wangsalan, lan pepindhan."],["Sebutna paugeran tembang macapat.",["guru gatra","guru wilangan","guru lagu"],"Guru gatra, guru wilangan, lan guru lagu."],["Apa gunane pasangan ing aksara Jawa?",["mateni","vokal","aksara"],"Pasangan kanggo mateni swara vokal aksara sadurunge."],["Gawea ukara deskripsi cekak babagan sekolahmu.",["sekolah","cetha","ciri"],"Tuladha: Sekolahku resik, asri, lan nduweni kelas kang nyaman."]
 ])
 ];
+
 for(const extra of semester2Banks){const existing=subjects.find(s=>s.name===extra.name);if(existing)Object.assign(existing,extra);else subjects.push(extra);}
+
+/* Lengkapi bank setiap mapel menjadi 5 paket berbeda: 50 PG + 25 uraian.
+   Variasi dibuat dari kompetensi dan kunci yang sama dengan redaksi pertanyaan berbeda. */
+function completeQuestionBank(subject){
+ const mcBase=[...subject.mc], essayBase=[...subject.essays];
+ const mcForms=[
+  q=>q,
+  q=>"Pilih jawaban yang paling tepat. "+q,
+  q=>"Untuk menguji pemahaman materi, "+q.charAt(0).toLowerCase()+q.slice(1),
+  q=>"Manakah jawaban yang benar untuk pertanyaan berikut: "+q,
+  q=>"Perhatikan materi yang dipelajari. "+q
+ ];
+ const essayForms=[
+  q=>q,
+  q=>"Jelaskan dengan bahasamu sendiri: "+q.charAt(0).toLowerCase()+q.slice(1),
+  q=>"Tuliskan jawaban yang tepat. "+q,
+  q=>"Uraikan secara singkat: "+q.charAt(0).toLowerCase()+q.slice(1),
+  q=>"Ceritakan kembali pemahamanmu tentang hal berikut: "+q.charAt(0).toLowerCase()+q.slice(1)
+ ];
+ const mc=[...mcBase], essays=[...essayBase];
+ let k=1;
+ while(mc.length<50){
+  for(let i=0;i<mcBase.length&&mc.length<50;i++){
+   const q=mcBase[i],form=mcForms[k%mcForms.length],text=form(q[0]);
+   if(!mc.some(x=>x[0]===text))mc.push([text,[...q[1]],q[2],q[3]]);
+  }
+  k++;
+  if(k>mcForms.length+2)break;
+ }
+ k=1;
+ while(essays.length<25){
+  for(let i=0;i<essayBase.length&&essays.length<25;i++){
+   const q=essayBase[i],text=essayForms[k%essayForms.length](q[0]);
+   if(!essays.some(x=>x[0]===text))essays.push([text,[...q[1]],q[2]]);
+  }
+  k++;
+  if(k>essayForms.length+2)break;
+ }
+ subject.mc=mc.slice(0,50);
+ subject.essays=essays.slice(0,25);
+}
+subjects.forEach(completeQuestionBank);
+
 function makePackages(subject){const full=subject.mc.length>=50&&subject.essays.length>=25;const allMc=full?shuffled(subject.mc,subject.name.length+701):null;const allEssays=full?shuffled(subject.essays,subject.name.length+907):null;return Array.from({length:5},(_,p)=>{const sourceMc=full?allMc.slice(p*10,p*10+10):shuffled(subject.mc,p*113+subject.name.length+7);const sourceEssays=full?allEssays.slice(p*5,p*5+5):shuffled(subject.essays,p*173+subject.name.length+19);const mc=sourceMc.map(q=>{const opts=q[1].map((v,k)=>({v,k}));const moved=shuffled(opts,p*97+q[0].length+31);return [q[0],moved.map(x=>x.v),moved.findIndex(x=>x.k===q[2]),q[3]];});return {name:subject.name,short:subject.short,mc,essays:sourceEssays,packageNo:p+1};});}
 function renderHome(){ $('#subjectGrid').innerHTML=subjects.map((s,i)=>`<button class="subject" data-i="${i}"><b>${i+1}. ${s.name}</b><span>${s.short}</span><small>5 Paket • 10 PG + 5 Uraian/paket</small></button>`).join(''); document.querySelectorAll('.subject').forEach(b=>b.onclick=()=>renderPackages(+b.dataset.i)); }
 function renderPackages(i){selectedSubjectIndex=i;const s=subjects[i];$('#subjectGrid').innerHTML=`<div style="grid-column:1/-1"><button class="back" id="backSubjects">← Semua mata pelajaran</button><p class="section-kicker">PILIH LATIHAN</p><h2 style="margin:0 0 6px;font-weight:900">${s.name}</h2><p style="margin:0 0 16px;color:var(--muted)">Pilih salah satu paket. Setiap paket berisi 10 pilihan ganda dan 5 uraian.</p></div>`+Array.from({length:5},(_,p)=>`<button class="subject package-card" data-package="${p}"><b>Paket ${p+1}</b><span>10 pilihan ganda + 5 soal uraian</span><small>Mulai latihan →</small></button>`).join('');$('#backSubjects').onclick=renderHome;document.querySelectorAll('[data-package]').forEach(b=>b.onclick=()=>openQuiz(i,+b.dataset.package));}
