@@ -81,3 +81,6 @@ body{background:radial-gradient(circle at 8% 18%,#fff 0,transparent 25%),radial-
 .result-score{color:#078F83}
 @media(max-width:700px){.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.subject{min-height:165px;padding:14px 8px;border-radius:23px}.subject:before{width:66px;height:66px;font-size:2.35rem;border-radius:20px}.subject b{font-size:.94rem}.subject span{font-size:.72rem}}
 @media(max-width:380px){.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.subject{min-height:150px}.subject:before{float:none;margin:0 0 5px}}
+
+/* Center the welcome sentence beneath the mascot */
+.hero-copy>p{text-align:center;width:100%;}
